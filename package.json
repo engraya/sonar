@@ -1,7 +1,7 @@
 {
   "name": "@engraya/sonar",
-  "version": "0.2.0",
-  "description": "Accessibility-first React dashboard kit — zero-dependency SVG charts where every chart ships an aria summary and a hidden data table, plus KPI tiles, grids and filter primitives. Themeable via CSS variables; pairs with @engraya/fathom-ui.",
+  "version": "0.2.1",
+  "description": "Accessibility-first React dashboard kit \u2014 zero-dependency SVG charts where every chart ships an aria summary and a hidden data table, plus KPI tiles, grids and filter primitives. Themeable via CSS variables; pairs with @engraya/fathom-ui.",
   "license": "MIT",
   "author": "Ahmad Yakubu Ahmad",
   "type": "module",
@@ -46,15 +46,15 @@
     "url": "git+https://github.com/engraya/sonar.git"
   },
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch",
+    "build": "node init && tsup",
+    "dev": "node init && tsup --watch",
     "prepublishOnly": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "node init && storybook build",
     "release": "changeset publish"
   },
   "peerDependencies": {
@@ -68,7 +68,9 @@
     }
   },
   "dependencies": {
-    "clsx": "^2.1.1"
+    "clsx": "^2.1.1",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.9",
